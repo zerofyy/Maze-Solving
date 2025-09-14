@@ -10,7 +10,7 @@
   <a href="#-adding-your-own-algorithms">🛠 Custom Algorithms</a>
 </p>
 
-![example-visualization](https://i.ibb.co/MDg3bZW7/Untitled-Project.gif)
+![example-visualization](https://s6.imgcdn.dev/YiyBqn.gif)
 
 ## 📄 Overview
 This project features sequential and multithreaded implementations of several maze-solving algorithms, along with a simple maze generator based on Prim's algorithm, and real-time visualization and performance tracking.
