@@ -1,28 +1,23 @@
 <h1 align="center">
-  Sequential and Multithreaded Maze Solving Algorithms with Live Visualization and Performance Tracking.
+  Sequential and Multithreaded Maze Solving Algorithms
 </h1>
 
 <p align="center">
-  <a href="#-overview">📄 Overview</a> •
-  <a href="#-maze-generation">🧩 Maze Generation</a> •
-  <a href="#-implemented-algorithms">🤖 Implemented Algorithms</a> •
-  <a href="#-usage">⚙ Usage</a> •
-  <a href="#-adding-your-own-algorithms">🛠 Custom Algorithms</a>
+  This project features sequential and multithreaded implementations of several maze-solving algorithms, along with a simple maze generator based on Prim's algorithm, and real-time visualization and performance tracking inside the terminal.
 </p>
 
-![example-visualization](https://s6.imgcdn.dev/YiyBqn.gif)
+<p align="center">
+  <a href="#maze-generation">Maze Generation</a> •
+  <a href="#implemented-algorithms">Implemented Algorithms</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#adding-your-own-algorithms">Custom Algorithms</a>
+</p>
 
-## 📄 Overview
-This project features sequential and multithreaded implementations of several maze-solving algorithms, along with a simple maze generator based on Prim's algorithm, and real-time visualization and performance tracking.
+![mazesolving](https://github.com/user-attachments/assets/17a7d567-1bc1-4481-92d3-62a8c4aaedc7)
 
-### Key Features
-* **Random Maze Generator:** Fast random maze generator using a modified version of Prim's algorithm.
-* **Live Display:** Watch algorithms solve mazes in real-time with clean, colored visualization.
-* **Performance Tracking:** Detailed metrics for algorithm comparison and analysis.
-* **Custom Algorithm Support:** Easy-to-use framework for implementing custom algorithms.
+<br>
 
-
-## 🧩 Maze Generation
+## Maze Generation
 The random maze generation process is done in three steps:
 
 * **Grid Initialization:**
@@ -32,16 +27,11 @@ Starting from the top-left empty space, the algorithm iterates through the remai
 * **Finalization:**
 The result is a maze with exactly one unique path between any two empty spaces, allowing the start and end positions to be placed anywhere.
 
-### Notes
-Although this maze generation approach is relatively fast ( *O(n)* time ), it is limited to creating square mazes with very distinct path patterns.
-The characteristics of the paths can be improved by changing the iteration pattern used during maze generation ( ex. using a zig-zag pattern instead of a spiral ).
+Although this approach for generating mazes is relatively fast ( *O(n)* time ), it is limited to creating square mazes with very distinct path patterns. The characteristics of the paths can be improved by changing the iteration pattern used during maze generation ( ex. using a zig-zag pattern instead of a spiral ). Additionally, for mazes with an even size ( ***N*** is even ), a small correction is made at the center to prevent loops, especially when the start or end position is placed at the exact center. The code for this module is located in `utils/maze_generator/`.
 
-Additionally, for mazes with an even size ( ***N*** is even ), a small correction is made at the center to prevent loops, especially when the start or end position is placed at the exact center.
+<br>
 
-The code for this module is located in `utils/maze_generator/`.
-
-
-## 🤖 Implemented Algorithms
+## Implemented Algorithms
 | Algorithm   | Description                                                                                | Sequential | Threaded |
 |-------------|--------------------------------------------------------------------------------------------|------------|----------|
 | Wanderer    | Explores the maze through random moves with the option to avoid previously visited spaces. | ✅         | ✅     |
@@ -49,9 +39,9 @@ The code for this module is located in `utils/maze_generator/`.
 | BFS         | Explores the maze by prioritizing neighboring, non-visited spaces.                         | ✅         | ✅     |
 | DFS         | Explores the maze by going as far as possible before backtracking, similar to Wanderer.    | ✅         | ❌     |
 
+<br>
 
-
-## ⚙ Usage
+## Usage
 ### Installation
 ```bash
 # Clone the repository
@@ -100,8 +90,9 @@ if __name__ == '__main__':
         solver.run(wait_after_iter = True)
 ```
 
+<br>
 
-## 🛠 Adding Your Own Algorithms
+## Adding Your Own Algorithms
 * Make a new folder inside `utils/algorithms/` with the name of your algorithm ( ex. `utils/algorithms/my_algorithm/` ).
 * Inside that folder, add the following files: `__init__.py`, `my_algorithm_sequential.py`, `my_algorithm_threaded.py`.
   Replace "my_algorithm" from the python files' names with the name of your algorithm. If your algorithm runs only sequentially, then the threaded file is not needed and vice versa.
@@ -161,5 +152,4 @@ class MyAlgorithmThreaded(BaseAlgorithmThreaded):
 __all__ = ['MyAlgorithmThreaded']
 ```
 
-### Notes
 For more information on how to properly implement your own algorithms check out the abstract classes ( located in `utils/algorithms/base_algorithm/` ) and the already implemented algorithms.
