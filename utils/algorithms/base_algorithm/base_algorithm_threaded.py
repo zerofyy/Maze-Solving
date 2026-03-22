@@ -313,7 +313,10 @@ class BaseAlgorithmThreaded(ABC):
             self.memory[tid]['is_active'] = False
 
         for thread in self.threads:
-            thread.join(timeout = 0.5)
+            try:
+                thread.join(timeout = 0.5)
+            except RuntimeError:
+                pass
 
         self.threads.clear()
 

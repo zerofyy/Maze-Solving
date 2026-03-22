@@ -38,6 +38,7 @@ class WallHuggerThreaded(BaseAlgorithmThreaded):
 
         Arguments:
             maze: Instance of the Maze class.
+            wait_for_flag: Whether to wait for the step flag to be set for threads to execute their logic.
             num_threads: Number of threads. Regardless of the value, only 2 threads are used.
         """
 
@@ -80,6 +81,8 @@ class WallHuggerThreaded(BaseAlgorithmThreaded):
 
             self.memory[tid]['facing'] = self.move_to_facing[move]
             return new_pos
+
+        return current_pos
 
 
     def get_status(self) -> list[tuple[str, ...]]:

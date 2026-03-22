@@ -80,6 +80,10 @@ class Display:
 
             line_crop = Coloring.cut(line, self.text_bound[3] - self.text_bound[1])
             for char in Coloring.chars(line_crop):
+
+                if row >= self.height or col >= self.width:
+                    break
+
                 self.matrix[row][col] = char
                 col += 1
 
@@ -155,6 +159,9 @@ class Display:
             text: Text to display, if any. The text display option should be turned on for this to work.
             maze_colors: Whether to use colors for the maze display.
         """
+
+        if not self.text_display and not self.maze_display:
+            return
 
         self.clear(soft_clear = True)
 
